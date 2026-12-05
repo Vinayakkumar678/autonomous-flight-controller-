@@ -1,0 +1,11 @@
+Signal,Direction,Tang Nano 9K Pin,Connected Peripheral
+clk,Input,On-board 27 MHz,27 MHz system clock
+rst_n,Input,On-board button,Active-low reset (2-FF synchronized)
+scl_pin,Inout,Pin 42 (Pin 32 in report),"Shared I2C clock (MPU-6050, BMP-280, VL53L0X A/B)"
+sda_pin,Inout,Pin 41 (Pin 31 in report),"Shared I2C data (MPU-6050, BMP-280, VL53L0X A/B)"
+uart_tx,Output,Pin 17,115200-baud telemetry TX to host/ground station
+gps_rx,Input,Pin 35,9600-baud NMEA TX from NEO-6M GPS
+xshut_a,Output,Pin 68,VL53L0X Sensor A enable (0x29 -> 0x30)
+xshut_b,Output,Pin 69,VL53L0X Sensor B enable (0x29)
+servo_pwm,Output,Pin 71 (Pin 53 in report),50 Hz PWM signal to MG90S radar servo
+led[5:0],Output,On-board LEDs,Active-low status indicators

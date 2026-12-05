@@ -1,0 +1,75 @@
+// =============================================================================
+// Physical Constraints File (.cst) for Sipeed Tang Nano 9K (GW1NR-LV9QN88PC6/I5)
+// Target Top Module: backup (top.v)
+// =============================================================================
+
+// -----------------------------------------------------------------------------
+// 1. System Clock & Reset
+// -----------------------------------------------------------------------------
+// 27 MHz On-Board Crystal Oscillator (Pin 52)
+IO_LOC "clk" 52;
+IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+
+// Active-Low User Button S1 (Pin 4)
+IO_LOC "rst_n" 4;
+IO_PORT "rst_n" IO_TYPE=LVCMOS18 PULL_MODE=UP;
+
+// -----------------------------------------------------------------------------
+// 2. On-Board Status LEDs (Active-Low, Bank 3 -> LVCMOS18)
+// -----------------------------------------------------------------------------
+IO_LOC "led[0]" 10;
+IO_PORT "led[0]" IO_TYPE=LVCMOS18 PULL_MODE=UP DRIVE=8;
+
+IO_LOC "led[1]" 11;
+IO_PORT "led[1]" IO_TYPE=LVCMOS18 PULL_MODE=UP DRIVE=8;
+
+IO_LOC "led[2]" 13;
+IO_PORT "led[2]" IO_TYPE=LVCMOS18 PULL_MODE=UP DRIVE=8;
+
+IO_LOC "led[3]" 14;
+IO_PORT "led[3]" IO_TYPE=LVCMOS18 PULL_MODE=UP DRIVE=8;
+
+IO_LOC "led[4]" 15;
+IO_PORT "led[4]" IO_TYPE=LVCMOS18 PULL_MODE=UP DRIVE=8;
+
+IO_LOC "led[5]" 16;
+IO_PORT "led[5]" IO_TYPE=LVCMOS18 PULL_MODE=UP DRIVE=8;
+
+// -----------------------------------------------------------------------------
+// 3. UART Interfaces (USB-UART Bridge & NEO-6M GPS)
+// -----------------------------------------------------------------------------
+// On-Board USB-UART TX to PC / Ground Station (Pin 17)
+IO_LOC "uart_tx" 17;
+IO_PORT "uart_tx" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8;
+
+// NEO-6M GPS Module TX -> FPGA RX (Pin 35)
+IO_LOC "gps_rx" 35;
+IO_PORT "gps_rx" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+
+// -----------------------------------------------------------------------------
+// 4. Shared I2C Bus (MPU-6050, BMP-280, Dual VL53L0X)
+//    Note: Matches top.v header (SCL=42, SDA=41). 
+//    If using alternate wiring from report, swap 42->32 and 41->31.
+// -----------------------------------------------------------------------------
+IO_LOC "scl_pin" 42;
+IO_PORT "scl_pin" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8;
+
+IO_LOC "sda_pin" 41;
+IO_PORT "sda_pin" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8;
+
+// -----------------------------------------------------------------------------
+// 5. Dual VL53L0X XSHUT Address-Sequencing Controls
+// -----------------------------------------------------------------------------
+IO_LOC "xshut_a" 68;
+IO_PORT "xshut_a" IO_TYPE=LVCMOS33 PULL_MODE=DOWN DRIVE=8;
+
+IO_LOC "xshut_b" 69;
+IO_PORT "xshut_b" IO_TYPE=LVCMOS33 PULL_MODE=DOWN DRIVE=8;
+
+// -----------------------------------------------------------------------------
+// 6. MG90S Servo PWM Output (50 Hz)
+//    Note: Matches top.v header (Pin 71).
+//    If using alternate wiring from report, change 71->53.
+// -----------------------------------------------------------------------------
+IO_LOC "servo_pwm" 71;
+IO_PORT "servo_pwm" IO_TYPE=LVCMOS33 PULL_MODE=DOWN DRIVE=8;
