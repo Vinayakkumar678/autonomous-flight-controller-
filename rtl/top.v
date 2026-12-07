@@ -17,7 +17,7 @@
 //   GPS_TX->FPGA_RX=pin35  (GPS transmits NMEA at 9600 baud)
 //   SERVO_PWM=pin71  (50Hz PWM, 0.5-2.5ms pulse)
 //==============================================================================
-module backup (
+module top(
     input  wire       clk,
     input  wire       rst_n,
     inout  wire       scl_pin,
